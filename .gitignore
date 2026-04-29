@@ -1,0 +1,80 @@
+# TowerTenancy .gitignore
+# last updated: sometime in feb, i keep forgetting to add things here
+# Lena yelled at me for committing .env again. never again.
+
+# dependencies
+node_modules/
+vendor/
+.pnp
+.pnp.js
+
+# build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# environment & secrets
+# серьёзно, не коммить это
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+secrets.yaml
+config.local.*
+*.secret
+
+# tower lease data exports — CR-2291 said keep these off git
+/data/exports/
+/data/raw_leases/
+/data/carrier_responses/
+*.lease.json
+*.tower_dump.csv
+
+# local dev stuff
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+*.log
+logs/
+
+# certs & keys — Fatima said this is fine for now but TODO: rotate before launch
+certs/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# testing
+coverage/
+.nyc_output/
+htmlcov/
+pytest_cache/
+.pytest_cache/
+
+# terraform / infra — don't need prod state in here
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraformrc
+
+# misc junk
+*.bak
+*.tmp
+tmp/
+scratch/
+# 왜 이게 여기 있어 — 나중에 정리하기
+notes_personal/
+todo_mine.txt
